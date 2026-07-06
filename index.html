@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 Prompts para Vender en Redes con IA — Arsenal IA</title>
+  <meta name="description" content="100 prompts probados para vender más en redes sociales usando ChatGPT, Claude y Gemini. Copy, anuncios, contenido viral y cierres de venta. Acceso inmediato." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:        #0a0e1a;
+      --bg-2:      #111827;
+      --bg-card:   #141b2e;
+      --bg-card-2: #1a2238;
+      --border:    #233048;
+      --border-2:  #2e3d5c;
+      --text:      #e8edf7;
+      --text-dim:  #9aa7c2;
+      --text-mute: #64718f;
+      --cyan:      #2ee6d6;
+      --cyan-2:    #14c9bb;
+      --violet:    #8b6cff;
+      --violet-2:  #6f4dff;
+      --gold:      #ffc24b;
+      --radius:    16px;
+      --radius-sm: 10px;
+      --maxw:      1140px;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    html{ scroll-behavior:smooth; }
+    body{ font-family:var(--font-body); background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+    .container{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+    .container-narrow{ max-width:780px; }
+    .section{ padding:84px 0; }
+    a{ color:inherit; text-decoration:none; }
+
+    .site-header{ position:sticky; top:0; z-index:50; background:rgba(10,14,26,.82); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+    .header-inner{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .logo{ font-family:var(--font-mono); font-weight:700; font-size:1.05rem; letter-spacing:.02em; }
+    .logo-bracket{ color:var(--cyan); } .logo-text{ color:var(--text); } .logo-dot{ color:var(--violet); } .logo-ai{ color:var(--cyan); }
+    .header-actions{ display:flex; align-items:center; gap:12px; }
+    .header-login{ font-size:.9rem; color:var(--text-dim); font-weight:500; transition:color .2s; }
+    .header-login:hover{ color:var(--cyan); }
+    .lang-toggle{ display:inline-flex; align-items:center; background:var(--bg-card); border:1px solid var(--border); border-radius:100px; overflow:hidden; cursor:pointer; }
+    .lang-opt{ font-family:var(--font-mono); font-size:.78rem; font-weight:500; padding:6px 12px; color:var(--text-mute); transition:all .2s; }
+    .lang-opt.active{ background:var(--cyan); color:#04201d; }
+
+    .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:var(--font-display); font-weight:600; font-size:.95rem; padding:13px 24px; border-radius:var(--radius-sm); border:1px solid transparent; cursor:pointer; transition:transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s; white-space:nowrap; }
+    .btn-primary{ background:linear-gradient(135deg,var(--cyan) 0%,var(--cyan-2) 100%); color:#04201d; box-shadow:0 8px 30px rgba(46,230,214,.28); }
+    .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 38px rgba(46,230,214,.42); }
+    .btn-ghost{ background:transparent; color:var(--text); border-color:var(--border-2); }
+    .btn-ghost:hover{ border-color:var(--cyan); color:var(--cyan); }
+    .btn-sm{ padding:9px 18px; font-size:.85rem; background:rgba(46,230,214,.1); color:var(--cyan); border:1px solid rgba(46,230,214,.25); }
+    .btn-sm:hover{ background:rgba(46,230,214,.18); }
+    .btn-lg{ padding:17px 36px; font-size:1.05rem; }
+    .btn-block{ width:100%; }
+
+    .hero{ position:relative; padding:72px 0 64px; overflow:hidden; }
+    .hero-grid-bg{ position:absolute; inset:0; z-index:0; opacity:.5; background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px); background-size:54px 54px; mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 30%,transparent 75%); -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 30%,transparent 75%); }
+    .hero-inner{ position:relative; z-index:1; text-align:center; max-width:840px; margin:0 auto; }
+    .badge{ display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:.78rem; font-weight:500; color:var(--gold); background:rgba(255,194,75,.1); border:1px solid rgba(255,194,75,.28); padding:7px 15px; border-radius:100px; margin-bottom:26px; }
+    .hero h1{ font-family:var(--font-display); font-weight:700; font-size:clamp(2.1rem,5.6vw,3.7rem); line-height:1.08; letter-spacing:-.025em; margin-bottom:22px; }
+    .hero h1 .hl{ background:linear-gradient(120deg,var(--cyan),var(--violet)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    .hero-sub{ color:var(--text-dim); font-size:clamp(1.02rem,2vw,1.2rem); max-width:620px; margin:0 auto 34px; }
+    .hero-cta{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:18px; }
+    .hero-microcopy{ font-family:var(--font-mono); font-size:.8rem; color:var(--text-mute); }
+    .hero-microcopy b{ color:var(--cyan); font-weight:500; }
+    .hero-stats{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:46px; }
+    .stat{ background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:20px 26px; min-width:130px; }
+    .stat-num{ display:block; font-family:var(--font-display); font-weight:700; font-size:1.85rem; color:var(--cyan); line-height:1; }
+    .stat-label{ display:block; font-size:.82rem; color:var(--text-dim); margin-top:7px; }
+
+    .ai-strip{ border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--bg-2); padding:26px 0; overflow:hidden; }
+    .ai-strip-label{ text-align:center; font-family:var(--font-mono); font-size:.76rem; color:var(--text-mute); letter-spacing:.1em; text-transform:uppercase; margin-bottom:20px; }
+    .marquee{ position:relative; width:100%; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+    .marquee-track{ display:flex; width:max-content; animation:scroll-ai 26s linear infinite; }
+    .marquee:hover .marquee-track{ animation-play-state:paused; }
+    .ai-item{ display:inline-flex; align-items:center; gap:10px; padding:0 34px; font-family:var(--font-display); font-weight:600; font-size:1.15rem; color:var(--text-dim); white-space:nowrap; transition:color .2s; }
+    .ai-item:hover{ color:var(--cyan); }
+    .ai-item .ai-dot{ width:8px; height:8px; border-radius:50%; background:var(--cyan); opacity:.6; }
+    @keyframes scroll-ai{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+    @media (prefers-reduced-motion:reduce){ .marquee-track{ animation:none; flex-wrap:wrap; justify-content:center; } }
+
+    .section-head{ text-align:center; max-width:640px; margin:0 auto 52px; }
+    .eyebrow{ font-family:var(--font-mono); font-size:.78rem; color:var(--violet); letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px; }
+    .section-head h2{ font-family:var(--font-display); font-size:clamp(1.7rem,4vw,2.5rem); font-weight:700; line-height:1.15; letter-spacing:-.02em; margin-bottom:14px; }
+    .section-head p{ color:var(--text-dim); font-size:1.05rem; }
+
+    .pain{ background:var(--bg-2); }
+    .pain-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; }
+    .pain-card{ background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:26px 24px; position:relative; }
+    .pain-card .x{ font-size:1.3rem; margin-bottom:12px; display:block; }
+    .pain-card h3{ font-family:var(--font-display); font-size:1.08rem; margin-bottom:8px; }
+    .pain-card p{ color:var(--text-dim); font-size:.95rem; }
+
+    .inside-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+    .cat-card{ background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:26px 24px; transition:transform .18s ease, border-color .2s; }
+    .cat-card:hover{ transform:translateY(-3px); border-color:var(--border-2); }
+    .cat-head{ display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+    .cat-icon{ font-size:1.7rem; }
+    .cat-name{ font-family:var(--font-display); font-weight:600; font-size:1.12rem; }
+    .cat-count{ font-family:var(--font-mono); font-size:.8rem; color:var(--cyan); }
+    .cat-card p{ color:var(--text-dim); font-size:.95rem; }
+
+    .sample{ background:var(--bg-2); }
+    .sample-box{ max-width:760px; margin:0 auto; background:var(--bg-card); border:1px solid var(--border-2); border-radius:var(--radius); overflow:hidden; }
+    .sample-top{ display:flex; align-items:center; gap:8px; padding:14px 20px; background:var(--bg-card-2); border-bottom:1px solid var(--border); font-family:var(--font-mono); font-size:.8rem; color:var(--text-mute); }
+    .dot{ width:11px; height:11px; border-radius:50%; }
+    .dot.r{ background:#ff5f57; } .dot.y{ background:#febc2e; } .dot.g{ background:#28c840; }
+    .sample-label{ margin-left:10px; }
+    .sample-body{ padding:24px 22px; }
+    .sample-title{ font-family:var(--font-display); font-weight:600; color:var(--cyan); margin-bottom:12px; font-size:1.05rem; }
+    .sample-text{ font-family:var(--font-mono); font-size:.9rem; color:var(--text-dim); line-height:1.7; white-space:pre-wrap; }
+    .sample-note{ text-align:center; color:var(--text-mute); font-size:.9rem; margin-top:22px; }
+
+    .testi-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px; }
+    .testi-card{ background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:26px 24px; display:flex; flex-direction:column; }
+    .testi-stars{ color:var(--gold); font-size:1rem; letter-spacing:2px; margin-bottom:14px; }
+    .testi-text{ color:var(--text); font-size:.98rem; line-height:1.6; margin-bottom:20px; flex:1; }
+    .testi-text::before{ content:'"'; }
+    .testi-text::after{ content:'"'; }
+    .testi-person{ display:flex; align-items:center; gap:13px; }
+    .testi-avatar{ width:44px; height:44px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:1.1rem; color:#04201d; }
+    .testi-avatar.a1{ background:linear-gradient(135deg,var(--cyan),var(--cyan-2)); }
+    .testi-avatar.a2{ background:linear-gradient(135deg,var(--violet),#a98bff); color:#fff; }
+    .testi-avatar.a3{ background:linear-gradient(135deg,var(--gold),#ffd97a); }
+    .testi-avatar.a4{ background:linear-gradient(135deg,#ff8a5c,#ffb088); }
+    .testi-avatar.a5{ background:linear-gradient(135deg,#5cc8ff,#8ad9ff); }
+    .testi-avatar.a6{ background:linear-gradient(135deg,#7affc4,#a8ffd8); }
+    .testi-name{ font-family:var(--font-display); font-weight:600; font-size:.96rem; }
+    .testi-role{ font-size:.84rem; color:var(--text-mute); }
+
+    .benefits-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; }
+    .benefit{ background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:26px 24px; }
+    .benefit .ic{ font-size:1.6rem; margin-bottom:13px; display:block; }
+    .benefit h3{ font-family:var(--font-display); font-size:1.08rem; margin-bottom:8px; }
+    .benefit p{ color:var(--text-dim); font-size:.94rem; }
+
+    .pricing{ background:var(--bg-2); }
+    .price-card{ max-width:520px; margin:0 auto; position:relative; background:linear-gradient(180deg,var(--bg-card-2),var(--bg-card)); border:1px solid var(--border-2); border-radius:24px; padding:44px 38px; text-align:center; box-shadow:0 24px 70px rgba(0,0,0,.4); }
+    .price-card::before{ content:""; position:absolute; inset:-1px; border-radius:24px; padding:1px; background:linear-gradient(135deg,var(--cyan),transparent 40%,transparent 60%,var(--violet)); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+    .price-badge{ display:inline-block; font-family:var(--font-mono); font-size:.76rem; color:var(--gold); background:rgba(255,194,75,.12); border:1px solid rgba(255,194,75,.3); padding:6px 14px; border-radius:100px; margin-bottom:22px; }
+    .price-plan{ font-family:var(--font-display); font-size:1.4rem; font-weight:700; margin-bottom:18px; }
+    .price-amount{ display:flex; align-items:baseline; justify-content:center; gap:10px; margin-bottom:6px; }
+    .price-old{ font-size:1.3rem; color:var(--text-mute); text-decoration:line-through; }
+    .price-now{ font-family:var(--font-display); font-size:3.2rem; font-weight:700; color:var(--text); line-height:1; }
+    .price-cur{ font-family:var(--font-mono); font-size:.92rem; color:var(--text-dim); margin-bottom:24px; }
+    .price-features{ list-style:none; text-align:left; margin:0 auto 28px; max-width:330px; }
+    .price-features li{ padding:9px 0 9px 30px; position:relative; color:var(--text-dim); font-size:.96rem; border-bottom:1px solid var(--border); }
+    .price-features li:last-child{ border-bottom:none; }
+    .price-features li::before{ content:"✓"; position:absolute; left:0; color:var(--cyan); font-weight:700; }
+    .price-guarantee{ font-size:.86rem; color:var(--text-mute); margin-top:18px; }
+
+    .faq-list{ max-width:740px; margin:0 auto; }
+    .faq-item{ border-bottom:1px solid var(--border); }
+    .faq-q{ width:100%; background:none; border:none; cursor:pointer; color:var(--text); font-family:var(--font-display); font-weight:600; font-size:1.05rem; text-align:left; padding:22px 40px 22px 0; position:relative; display:flex; justify-content:space-between; gap:16px; }
+    .faq-icon{ color:var(--cyan); font-size:1.4rem; flex-shrink:0; transition:transform .25s; }
+    .faq-item.open .faq-icon{ transform:rotate(45deg); }
+    .faq-a{ max-height:0; overflow:hidden; transition:max-height .3s ease; }
+    .faq-a-inner{ padding:0 0 22px; color:var(--text-dim); font-size:.98rem; }
+
+    .final-cta{ text-align:center; }
+    .final-cta h2{ font-family:var(--font-display); font-size:clamp(1.8rem,4.5vw,2.7rem); font-weight:700; letter-spacing:-.02em; margin-bottom:16px; }
+    .final-cta p{ color:var(--text-dim); font-size:1.08rem; max-width:540px; margin:0 auto 30px; }
+    .final-note{ font-family:var(--font-mono); font-size:.82rem; color:var(--text-mute); margin-top:18px; }
+
+    .site-footer{ border-top:1px solid var(--border); padding:44px 0 30px; }
+    .footer-inner{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; align-items:flex-start; }
+    .footer-legal{ color:var(--text-mute); font-size:.85rem; max-width:420px; margin-top:12px; }
+    .footer-links{ display:flex; gap:46px; }
+    .footer-links h4{ font-family:var(--font-display); font-size:.92rem; margin-bottom:12px; }
+    .footer-links a{ display:block; color:var(--text-dim); font-size:.9rem; margin-bottom:7px; transition:color .2s; }
+    .footer-links a:hover{ color:var(--cyan); }
+    .footer-bottom{ margin-top:32px; padding-top:22px; border-top:1px solid var(--border); color:var(--text-mute); font-size:.84rem; text-align:center; }
+
+    .sticky-cta{ position:fixed; bottom:0; left:0; right:0; z-index:60; display:none; padding:12px 16px; background:rgba(10,14,26,.95); backdrop-filter:blur(12px); border-top:1px solid var(--border); }
+    .sticky-cta .btn{ width:100%; }
+
+    .modal-overlay{ position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(4,7,15,.82); backdrop-filter:blur(6px); }
+    .modal-overlay.open{ display:flex; }
+    .modal{ background:linear-gradient(180deg,var(--bg-card-2),var(--bg-card)); border:1px solid var(--border-2); border-radius:22px; max-width:480px; width:100%; max-height:90vh; overflow-y:auto; position:relative; box-shadow:0 30px 90px rgba(0,0,0,.6); }
+    .modal-head{ padding:28px 28px 18px; border-bottom:1px solid var(--border); position:relative; }
+    .modal-close{ position:absolute; top:20px; right:20px; background:var(--bg-2); border:1px solid var(--border); color:var(--text-dim); width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:1.1rem; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+    .modal-close:hover{ color:var(--text); border-color:var(--border-2); }
+    .modal-badge{ display:inline-block; font-family:var(--font-mono); font-size:.72rem; color:var(--gold); background:rgba(255,194,75,.12); border:1px solid rgba(255,194,75,.3); padding:5px 12px; border-radius:100px; margin-bottom:14px; }
+    .modal-title{ font-family:var(--font-display); font-size:1.3rem; font-weight:700; margin-bottom:6px; }
+    .modal-price{ font-family:var(--font-display); font-size:2.1rem; font-weight:700; color:var(--cyan); line-height:1; }
+    .modal-price small{ font-family:var(--font-mono); font-size:.82rem; color:var(--text-dim); font-weight:400; }
+    .modal-body{ padding:24px 28px 28px; }
+    .step{ display:flex; gap:14px; margin-bottom:18px; align-items:flex-start; }
+    .step-num{ flex-shrink:0; width:28px; height:28px; border-radius:50%; background:rgba(46,230,214,.12); border:1px solid rgba(46,230,214,.3); color:var(--cyan); font-family:var(--font-mono); font-weight:700; font-size:.85rem; display:flex; align-items:center; justify-content:center; }
+    .step-text{ font-size:.95rem; color:var(--text-dim); padding-top:2px; }
+    .step-text b{ color:var(--text); font-weight:600; }
+    .methods-title{ font-family:var(--font-display); font-weight:600; font-size:.95rem; margin:24px 0 14px; }
+    .method{ display:flex; align-items:center; justify-content:space-between; background:var(--bg-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:13px 16px; margin-bottom:10px; }
+    .method-info{ display:flex; align-items:center; gap:12px; }
+    .method-name{ font-family:var(--font-display); font-weight:600; font-size:.9rem; }
+    .method-num{ font-family:var(--font-mono); font-size:1.02rem; color:var(--cyan); letter-spacing:.02em; }
+    .copy-btn{ background:rgba(46,230,214,.1); border:1px solid rgba(46,230,214,.25); color:var(--cyan); font-family:var(--font-mono); font-size:.78rem; padding:7px 13px; border-radius:8px; cursor:pointer; transition:all .2s; white-space:nowrap; }
+    .copy-btn:hover{ background:rgba(46,230,214,.2); }
+    .copy-btn.copied{ background:var(--cyan); color:#04201d; }
+    .wa-btn{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; background:#25d366; color:#04130a; font-family:var(--font-display); font-weight:700; font-size:1rem; padding:15px; border-radius:var(--radius-sm); margin-top:20px; transition:transform .15s, box-shadow .2s; box-shadow:0 8px 26px rgba(37,211,102,.3); }
+    .wa-btn:hover{ transform:translateY(-2px); box-shadow:0 12px 34px rgba(37,211,102,.45); }
+    .modal-foot{ text-align:center; font-family:var(--font-mono); font-size:.78rem; color:var(--text-mute); margin-top:16px; }
+
+    .toast{ position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(100px); background:var(--cyan); color:#04201d; font-family:var(--font-display); font-weight:600; padding:13px 26px; border-radius:100px; z-index:200; opacity:0; transition:transform .3s ease, opacity .3s ease; box-shadow:0 10px 30px rgba(46,230,214,.4); }
+    .toast.show{ transform:translateX(-50%) translateY(0); opacity:1; }
+
+    @media (max-width:720px){
+      .section{ padding:60px 0; }
+      .footer-inner{ flex-direction:column; }
+      .sticky-cta{ display:block; }
+      body{ padding-bottom:72px; }
+      .hero{ padding:48px 0 40px; }
+      .price-card{ padding:34px 24px; }
+      .header-login{ display:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-bracket">[</span><span class="logo-text">ARSENAL</span><span class="logo-dot">.</span><span class="logo-ai">IA</span><span class="logo-bracket">]</span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-toggle" id="langToggle">
+          <span class="lang-opt active" data-lang="es">ES</span>
+          <span class="lang-opt" data-lang="en">EN</span>
+        </div>
+        <a href="acceso.html" class="header-login" data-es="Ya compré · Entrar" data-en="Already bought · Log in">Ya compré · Entrar</a>
+        <a href="#comprar" class="btn btn-sm js-buy" data-es="Quiero los 100" data-en="Get the 100">Quiero los 100</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-grid-bg"></div>
+    <div class="container hero-inner">
+      <span class="badge" data-es="⚡ Pack de lanzamiento · Actualizado 2026" data-en="⚡ Launch pack · Updated 2026">⚡ Pack de lanzamiento · Actualizado 2026</span>
+      <h1 data-es='100 Prompts para <span class="hl">vender en redes</span> con Inteligencia Artificial' data-en='100 Prompts to <span class="hl">sell on social media</span> with Artificial Intelligence'>100 Prompts para <span class="hl">vender en redes</span> con Inteligencia Artificial</h1>
+      <p class="hero-sub" data-es="Copia, pega y vende. Prompts probados para crear contenido, escribir anuncios, cerrar ventas por WhatsApp y hacer crecer tu negocio. Funcionan en ChatGPT, Claude y Gemini." data-en="Copy, paste and sell. Proven prompts to create content, write ads, close sales over WhatsApp and grow your business. They work with ChatGPT, Claude and Gemini.">Copia, pega y vende. Prompts probados para crear contenido, escribir anuncios, cerrar ventas por WhatsApp y hacer crecer tu negocio. Funcionan en ChatGPT, Claude y Gemini.</p>
+      <div class="hero-cta">
+        <a href="#comprar" class="btn btn-primary btn-lg js-buy" data-es="Conseguir acceso ahora" data-en="Get access now">Conseguir acceso ahora</a>
+        <a href="#contenido" class="btn btn-ghost btn-lg" data-es="Ver qué incluye" data-en="See what's inside">Ver qué incluye</a>
+      </div>
+      <p class="hero-microcopy" data-es="Acceso inmediato · Pago único · Soporte por <b>WhatsApp</b>" data-en="Instant access · One-time payment · <b>WhatsApp</b> support">Acceso inmediato · Pago único · Soporte por <b>WhatsApp</b></p>
+
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">100</span><span class="stat-label" data-es="Prompts listos" data-en="Ready prompts">Prompts listos</span></div>
+        <div class="stat"><span class="stat-num">6</span><span class="stat-label" data-es="Categorías" data-en="Categories">Categorías</span></div>
+        <div class="stat"><span class="stat-num" id="heroPrice">$21.900</span><span class="stat-label" data-es="Pago único" data-en="One-time">Pago único</span></div>
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-label" data-es="Úsalos siempre" data-en="Use forever">Úsalos siempre</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI STRIP -->
+  <section class="ai-strip">
+    <p class="ai-strip-label" data-es="⚡ Funcionan con todas tus IAs favoritas" data-en="⚡ They work with all your favorite AIs">⚡ Funcionan con todas tus IAs favoritas</p>
+    <div class="marquee">
+      <div class="marquee-track">
+        <span class="ai-item"><span class="ai-dot"></span>ChatGPT</span>
+        <span class="ai-item"><span class="ai-dot"></span>Claude</span>
+        <span class="ai-item"><span class="ai-dot"></span>Gemini</span>
+        <span class="ai-item"><span class="ai-dot"></span>Grok</span>
+        <span class="ai-item"><span class="ai-dot"></span>Copilot</span>
+        <span class="ai-item"><span class="ai-dot"></span>DeepSeek</span>
+        <span class="ai-item"><span class="ai-dot"></span>Perplexity</span>
+        <span class="ai-item"><span class="ai-dot"></span>Meta AI</span>
+        <span class="ai-item"><span class="ai-dot"></span>ChatGPT</span>
+        <span class="ai-item"><span class="ai-dot"></span>Claude</span>
+        <span class="ai-item"><span class="ai-dot"></span>Gemini</span>
+        <span class="ai-item"><span class="ai-dot"></span>Grok</span>
+        <span class="ai-item"><span class="ai-dot"></span>Copilot</span>
+        <span class="ai-item"><span class="ai-dot"></span>DeepSeek</span>
+        <span class="ai-item"><span class="ai-dot"></span>Perplexity</span>
+        <span class="ai-item"><span class="ai-dot"></span>Meta AI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIN -->
+  <section class="section pain">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow" data-es="¿Te suena familiar?" data-en="Sound familiar?">¿Te suena familiar?</div>
+        <h2 data-es="Tienes la IA, pero no sabes qué pedirle" data-en="You have the AI, but don't know what to ask it">Tienes la IA, pero no sabes qué pedirle</h2>
+        <p data-es="El problema no es ChatGPT. El problema es no saber el prompt exacto para que te dé un resultado que venda." data-en="The problem isn't ChatGPT. The problem is not knowing the exact prompt to get a result that sells.">El problema no es ChatGPT. El problema es no saber el prompt exacto para que te dé un resultado que venda.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain-card">
+          <span class="x">😵‍💫</span>
+          <h3 data-es="Te quedas en blanco" data-en="You freeze up">Te quedas en blanco</h3>
+          <p data-es="Abres ChatGPT, no sabes qué escribir, y terminas cerrando la página sin haber hecho nada útil para tu negocio." data-en="You open ChatGPT, don't know what to write, and end up closing the page without getting anything useful done.">Abres ChatGPT, no sabes qué escribir, y terminas cerrando la página sin haber hecho nada útil para tu negocio.</p>
+        </div>
+        <div class="pain-card">
+          <span class="x">📉</span>
+          <h3 data-es="Tu contenido no vende" data-en="Your content doesn't sell">Tu contenido no vende</h3>
+          <p data-es="Publicas en redes pero nadie compra. Los textos salen genéricos y aburridos porque el prompt era genérico." data-en="You post on social media but nobody buys. The copy comes out generic and boring because the prompt was generic.">Publicas en redes pero nadie compra. Los textos salen genéricos y aburridos porque el prompt era genérico.</p>
+        </div>
+        <div class="pain-card">
+          <span class="x">⏳</span>
+          <h3 data-es="Pierdes horas probando" data-en="You waste hours trying">Pierdes horas probando</h3>
+          <p data-es="Escribes, borras, vuelves a intentar. Gastas tu tiempo peleando con la IA en vez de vendiendo." data-en="You write, delete, try again. You spend your time fighting the AI instead of selling.">Escribes, borras, vuelves a intentar. Gastas tu tiempo peleando con la IA en vez de vendiendo.</p>
+        </div>
+        <div class="pain-card">
+          <span class="x">💸</span>
+          <h3 data-es="Tus anuncios no convierten" data-en="Your ads don't convert">Tus anuncios no convierten</h3>
+          <p data-es="Pagas publicidad pero el texto del anuncio no engancha, y el dinero se va sin generar ventas." data-en="You pay for ads but the copy doesn't hook anyone, and the money is gone with no sales.">Pagas publicidad pero el texto del anuncio no engancha, y el dinero se va sin generar ventas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S INSIDE -->
+  <section class="section" id="contenido">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow" data-es="Qué incluye el pack" data-en="What's in the pack">Qué incluye el pack</div>
+        <h2 data-es="100 prompts organizados por objetivo" data-en="100 prompts organized by goal">100 prompts organizados por objetivo</h2>
+        <p data-es="Cada prompt está estructurado, probado y listo para darte un resultado que puedes usar de inmediato." data-en="Each prompt is structured, tested and ready to give you a result you can use right away.">Cada prompt está estructurado, probado y listo para darte un resultado que puedes usar de inmediato.</p>
+      </div>
+      <div class="inside-grid">
+        <div class="cat-card">
+          <div class="cat-head"><span class="cat-icon">📱</span><div><div class="cat-name" data-es="Redes sociales" data-en="Social media">Redes sociales</div><div class="cat-count">20 prompts</div></div></div>
+          <p data-es="Calendarios de contenido, ideas de posts, reels virales, carruseles, bios que convierten e historias que venden." data-en="Content calendars, post ideas, viral reels, carousels, bios that convert and stories that sell.">Calendarios de contenido, ideas de posts, reels virales, carruseles, bios que convierten e historias que venden.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-head"><span class="cat-icon">✍️</span><div><div class="cat-name" data-es="Copywriting y ventas" data-en="Copywriting and sales">Copywriting y ventas</div><div class="cat-count">20 prompts</div></div></div>
+          <p data-es="Textos de venta con fórmulas probadas, titulares irresistibles, descripciones de producto y cierres que rompen la indecisión." data-en="Sales copy with proven formulas, irresistible headlines, product descriptions and closes that break indecision.">Textos de venta con fórmulas probadas, titulares irresistibles, descripciones de producto y cierres que rompen la indecisión.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-head"><span class="cat-icon">🎯</span><div><div class="cat-name" data-es="Facebook y Meta Ads" data-en="Facebook and Meta Ads">Facebook y Meta Ads</div><div class="cat-count">18 prompts</div></div></div>
+          <p data-es="Anuncios que convierten, segmentación de público, ganchos para probar y estrategias para empezar con poco presupuesto." data-en="Ads that convert, audience targeting, hooks to test and strategies to start on a small budget.">Anuncios que convierten, segmentación de público, ganchos para probar y estrategias para empezar con poco presupuesto.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-head"><span class="cat-icon">🔥</span><div><div class="cat-name" data-es="Contenido viral" data-en="Viral content">Contenido viral</div><div class="cat-count">14 prompts</div></div></div>
+          <p data-es="Ideas con potencial de volverse virales, ganchos que retienen, formatos que funcionan y series que fidelizan." data-en="Ideas with viral potential, hooks that retain, formats that work and series that build loyalty.">Ideas con potencial de volverse virales, ganchos que retienen, formatos que funcionan y series que fidelizan.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-head"><span class="cat-icon">💬</span><div><div class="cat-name" data-es="WhatsApp y email" data-en="WhatsApp and email">WhatsApp y email</div><div class="cat-count">14 prompts</div></div></div>
+          <p data-es="Guiones de venta por chat, mensajes de bienvenida, seguimientos para recuperar clientes y secuencias de email que venden." data-en="Chat sales scripts, welcome messages, follow-ups to win back customers and email sequences that sell.">Guiones de venta por chat, mensajes de bienvenida, seguimientos para recuperar clientes y secuencias de email que venden.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-head"><span class="cat-icon">🚀</span><div><div class="cat-name" data-es="Estrategia y marca" data-en="Strategy and brand">Estrategia y marca</div><div class="cat-count">14 prompts</div></div></div>
+          <p data-es="Define tu cliente ideal, crea planes de marketing, encuentra tu diferenciador y consigue tus primeros clientes." data-en="Define your ideal customer, build marketing plans, find your edge and land your first clients.">Define tu cliente ideal, crea planes de marketing, encuentra tu diferenciador y consigue tus primeros clientes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE -->
+  <section class="section sample">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow" data-es="Pruébalo gratis" data-en="Try it free">Pruébalo gratis</div>
+        <h2 data-es="Así se ve un prompt por dentro" data-en="This is what a prompt looks like">Así se ve un prompt por dentro</h2>
+        <p data-es="No son frases sueltas. Cada prompt es una instrucción completa lista para pegar en tu IA." data-en="These aren't loose phrases. Each prompt is a complete instruction ready to paste into your AI.">No son frases sueltas. Cada prompt es una instrucción completa lista para pegar en tu IA.</p>
+      </div>
+      <div class="sample-box">
+        <div class="sample-top">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="sample-label" data-es="prompt-de-muestra · Anuncio de Facebook" data-en="sample-prompt · Facebook ad">prompt-de-muestra · Anuncio de Facebook</span>
+        </div>
+        <div class="sample-body">
+          <div class="sample-title" data-es="🎯 Anuncio de Facebook que convierte" data-en="🎯 Facebook ad that converts">🎯 Anuncio de Facebook que convierte</div>
+          <div class="sample-text" data-es="Actúa como especialista en Facebook Ads con experiencia en ventas. Escribe un anuncio completo para promocionar [TU PRODUCTO/SERVICIO]. Incluye: 3 variaciones del texto principal (una corta, una media, una con historia), 5 titulares, y 2 descripciones. Mi cliente ideal es [DESCRIBE] y su mayor problema es [DESCRIBE]. El objetivo es [VENTAS / MENSAJES / TRÁFICO]. Que enganche en la primera línea y termine con un llamado claro." data-en="Act as a Facebook Ads specialist with sales experience. Write a complete ad to promote [YOUR PRODUCT/SERVICE]. Include: 3 variations of the primary text (one short, one medium, one with a story), 5 headlines, and 2 descriptions. My ideal customer is [DESCRIBE] and their biggest problem is [DESCRIBE]. The goal is [SALES / MESSAGES / TRAFFIC]. Hook them in the first line and end with a clear call to action.">Actúa como especialista en Facebook Ads con experiencia en ventas. Escribe un anuncio completo para promocionar [TU PRODUCTO/SERVICIO]. Incluye: 3 variaciones del texto principal (una corta, una media, una con historia), 5 titulares, y 2 descripciones. Mi cliente ideal es [DESCRIBE] y su mayor problema es [DESCRIBE]. El objetivo es [VENTAS / MENSAJES / TRÁFICO]. Que enganche en la primera línea y termine con un llamado claro.</div>
+        </div>
+      </div>
+      <p class="sample-note" data-es="↑ Solo reemplazas lo que está [ENTRE CORCHETES] y listo. Hay 99 más como este." data-en="↑ Just replace what's [IN BRACKETS] and you're done. There are 99 more like this.">↑ Solo reemplazas lo que está [ENTRE CORCHETES] y listo. Hay 99 más como este.</p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow" data-es="Lo que dicen" data-en="What they say">Lo que dicen</div>
+        <h2 data-es="Resultados de quienes ya los usan" data-en="Results from people already using them">Resultados de quienes ya los usan</h2>
+        <p data-es="Emprendedores que dejaron de pelear con la IA y empezaron a vender más." data-en="Entrepreneurs who stopped fighting the AI and started selling more.">Emprendedores que dejaron de pelear con la IA y empezaron a vender más.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-es="No sabía qué escribir en ChatGPT y perdía horas. Con estos prompts armo mis publicaciones en minutos y ahora sí me escriben para comprar. La mejor inversión que he hecho." data-en="I didn't know what to write in ChatGPT and wasted hours. With these prompts I put my posts together in minutes and now people actually message me to buy. Best investment I've made.">No sabía qué escribir en ChatGPT y perdía horas. Con estos prompts armo mis publicaciones en minutos y ahora sí me escriben para comprar. La mejor inversión que he hecho.</p>
+          <div class="testi-person">
+            <div class="testi-avatar a1">M</div>
+            <div><div class="testi-name">Marcela R.</div><div class="testi-role" data-es="Tienda de ropa online" data-en="Online clothing store">Tienda de ropa online</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-es="Los prompts de anuncios me cambiaron el juego. Antes mis publicidades no vendían nada, ahora escribo el anuncio con la IA y los resultados se notan. Súper fácil de usar." data-en="The ad prompts were a game changer. My ads used to sell nothing, now I write the ad with the AI and the results show. Super easy to use.">Los prompts de anuncios me cambiaron el juego. Antes mis publicidades no vendían nada, ahora escribo el anuncio con la IA y los resultados se notan. Súper fácil de usar.</p>
+          <div class="testi-person">
+            <div class="testi-avatar a2">J</div>
+            <div><div class="testi-name">Jhon C.</div><div class="testi-role" data-es="Emprendedor digital" data-en="Digital entrepreneur">Emprendedor digital</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-es="Lo que más me gustó es que están listos para usar. Copio, pego, cambio mis datos y ya. Los de WhatsApp para cerrar ventas me funcionaron de una." data-en="What I liked most is they're ready to use. I copy, paste, change my details and done. The WhatsApp ones for closing sales worked right away.">Lo que más me gustó es que están listos para usar. Copio, pego, cambio mis datos y ya. Los de WhatsApp para cerrar ventas me funcionaron de una.</p>
+          <div class="testi-person">
+            <div class="testi-avatar a3">D</div>
+            <div><div class="testi-name">Diana M.</div><div class="testi-role" data-es="Vende por catálogo" data-en="Catalog seller">Vende por catálogo</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-es="Worth every penny. Pagaba a un freelancer para escribir mis textos y ahora lo hago yo mismo en minutos. Los prompts de contenido viral le dieron un buen empujón a mi página." data-en="Worth every penny. I was paying a freelancer to write my captions and now I do it myself in minutes. The viral content prompts gave my page a real boost.">Worth every penny. Pagaba a un freelancer para escribir mis textos y ahora lo hago yo mismo en minutos. Los prompts de contenido viral le dieron un buen empujón a mi página.</p>
+          <div class="testi-person">
+            <div class="testi-avatar a4">A</div>
+            <div><div class="testi-name">Ashley T.</div><div class="testi-role" data-es="Coach de negocios (EE.UU.)" data-en="Business coach (USA)">Coach de negocios (EE.UU.)</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-es="These prompts saved me so much time. Como dueño de un negocio pequeño no tengo horas para aprender IA, solo tomo un prompt, lleno los espacios y publico. Muy recomendado." data-en="These prompts saved me so much time. As a small business owner I don't have hours to learn AI, I just grab a prompt, fill in the blanks and post. Highly recommend.">These prompts saved me so much time. Como dueño de un negocio pequeño no tengo horas para aprender IA, solo tomo un prompt, lleno los espacios y publico. Muy recomendado.</p>
+          <div class="testi-person">
+            <div class="testi-avatar a5">R</div>
+            <div><div class="testi-name">Robert K.</div><div class="testi-role" data-es="Dueño de e-commerce (EE.UU.)" data-en="E-commerce owner (USA)">Dueño de e-commerce (EE.UU.)</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-es="Pensé que era otro pack genérico, pero no. Los prompts de estrategia me ayudaron a definir mi cliente ideal y a vender con más claridad. Vale totalmente la pena." data-en="I thought it was another generic pack, but no. The strategy prompts helped me define my ideal customer and sell with more clarity. Totally worth it.">Pensé que era otro pack genérico, pero no. Los prompts de estrategia me ayudaron a definir mi cliente ideal y a vender con más claridad. Vale totalmente la pena.</p>
+          <div class="testi-person">
+            <div class="testi-avatar a6">C</div>
+            <div><div class="testi-name">Camilo V.</div><div class="testi-role" data-es="Agencia de marketing" data-en="Marketing agency">Agencia de marketing</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow" data-es="Por qué este pack" data-en="Why this pack">Por qué este pack</div>
+        <h2 data-es="Pensado para vender, no para llenar" data-en="Built to sell, not to fill space">Pensado para vender, no para llenar</h2>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit"><span class="ic">⚡</span><h3 data-es="Resultados al instante" data-en="Instant results">Resultados al instante</h3><p data-es="Copia, pega, reemplaza tus datos y obtén un resultado profesional en segundos. Cero curva de aprendizaje." data-en="Copy, paste, swap in your details and get a professional result in seconds. Zero learning curve.">Copia, pega, reemplaza tus datos y obtén un resultado profesional en segundos. Cero curva de aprendizaje.</p></div>
+        <div class="benefit"><span class="ic">🎯</span><h3 data-es="Enfocados en ventas" data-en="Sales-focused">Enfocados en ventas</h3><p data-es="Cada prompt está diseñado para resolver un problema real de tu negocio y acercarte a una venta." data-en="Each prompt is designed to solve a real business problem and move you closer to a sale.">Cada prompt está diseñado para resolver un problema real de tu negocio y acercarte a una venta.</p></div>
+        <div class="benefit"><span class="ic">📲</span><h3 data-es="Desde cualquier dispositivo" data-en="From any device">Desde cualquier dispositivo</h3><p data-es="Accede a tu biblioteca desde el PC, la tablet o el celular, donde y cuando los necesites." data-en="Access your library from desktop, tablet or phone, wherever and whenever you need it.">Accede a tu biblioteca desde el PC, la tablet o el celular, donde y cuando los necesites.</p></div>
+        <div class="benefit"><span class="ic">🔍</span><h3 data-es="Buscador incluido" data-en="Search included">Buscador incluido</h3><p data-es="Encuentra el prompt que necesitas en segundos con el buscador y los filtros por categoría." data-en="Find the prompt you need in seconds with the search bar and category filters.">Encuentra el prompt que necesitas en segundos con el buscador y los filtros por categoría.</p></div>
+        <div class="benefit"><span class="ic">🤖</span><h3 data-es="Para cualquier IA" data-en="For any AI">Para cualquier IA</h3><p data-es="Funcionan en ChatGPT, Claude, Gemini, Grok y cualquier modelo, en versión gratis o de pago." data-en="They work with ChatGPT, Claude, Gemini, Grok and any model, free or paid version.">Funcionan en ChatGPT, Claude, Gemini, Grok y cualquier modelo, en versión gratis o de pago.</p></div>
+        <div class="benefit"><span class="ic">💬</span><h3 data-es="Soporte por WhatsApp" data-en="WhatsApp support">Soporte por WhatsApp</h3><p data-es="¿Dudas para entrar o usarlos? Te escribimos y resolvemos al instante por WhatsApp." data-en="Questions about access or use? We message you and sort it out instantly over WhatsApp.">¿Dudas para entrar o usarlos? Te escribimos y resolvemos al instante por WhatsApp.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section pricing" id="comprar">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow" data-es="Acceso al pack" data-en="Pack access">Acceso al pack</div>
+        <h2 data-es="Un solo pago. Tuyos para siempre." data-en="One payment. Yours forever.">Un solo pago. Tuyos para siempre.</h2>
+        <p data-es="Sin mensualidades. Pagas una vez y accedes cuando quieras a los 100 prompts." data-en="No subscriptions. Pay once and access all 100 prompts whenever you want.">Sin mensualidades. Pagas una vez y accedes cuando quieras a los 100 prompts.</p>
+      </div>
+      <div class="price-card">
+        <span class="price-badge" data-es="⚡ Oferta de lanzamiento" data-en="⚡ Launch offer">⚡ Oferta de lanzamiento</span>
+        <h3 class="price-plan" data-es="100 Prompts para Vender en Redes" data-en="100 Prompts to Sell on Social Media">100 Prompts para Vender en Redes</h3>
+        <div class="price-amount">
+          <span class="price-old" id="priceOld">$43.000</span>
+          <span class="price-now" id="priceNow">$21.900</span>
+        </div>
+        <div class="price-cur" id="priceCur" data-es="COP · Pago único · Acceso inmediato" data-en="≈ $6 USD · One-time payment · Instant access">COP · Pago único · Acceso inmediato</div>
+        <ul class="price-features">
+          <li data-es="100 prompts probados y organizados" data-en="100 tested, organized prompts">100 prompts probados y organizados</li>
+          <li data-es="6 categorías de marketing y ventas" data-en="6 marketing and sales categories">6 categorías de marketing y ventas</li>
+          <li data-es="Buscador y filtros incluidos" data-en="Search and filters included">Buscador y filtros incluidos</li>
+          <li data-es="Acceso desde PC, tablet y celular" data-en="Access from desktop, tablet and phone">Acceso desde PC, tablet y celular</li>
+          <li data-es="Funciona en ChatGPT, Claude y Gemini" data-en="Works with ChatGPT, Claude and Gemini">Funciona en ChatGPT, Claude y Gemini</li>
+          <li data-es="Soporte directo por WhatsApp" data-en="Direct WhatsApp support">Soporte directo por WhatsApp</li>
+        </ul>
+        <a href="#" class="btn btn-primary btn-lg btn-block js-buy" data-es="Quiero mi acceso ahora" data-en="Get my access now">Quiero mi acceso ahora</a>
+        <p class="price-guarantee" data-es="🔒 Pago seguro · Acceso inmediato tras confirmar" data-en="🔒 Secure payment · Instant access after confirmation">🔒 Pago seguro · Acceso inmediato tras confirmar</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container container-narrow">
+      <div class="section-head">
+        <div class="eyebrow" data-es="Preguntas frecuentes" data-en="FAQ">Preguntas frecuentes</div>
+        <h2 data-es="Resolvamos tus dudas" data-en="Let's answer your questions">Resolvamos tus dudas</h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q"><span data-es="¿Cómo recibo el acceso después de pagar?" data-en="How do I get access after paying?">¿Cómo recibo el acceso después de pagar?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner" data-es="Realizas el pago, nos envías el comprobante por WhatsApp con el botón verde, y te enviamos al instante tu clave de acceso al portal con los 100 prompts." data-en="You make the payment, send us the receipt over WhatsApp with the green button, and we instantly send you your access key to the portal with all 100 prompts.">Realizas el pago, nos envías el comprobante por WhatsApp con el botón verde, y te enviamos al instante tu clave de acceso al portal con los 100 prompts.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span data-es="¿Necesito saber de tecnología?" data-en="Do I need to be tech-savvy?">¿Necesito saber de tecnología?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner" data-es="Para nada. Si sabes copiar y pegar, sabes usar estos prompts. Cada uno viene listo: solo reemplazas tus datos, lo pegas en ChatGPT o tu IA favorita, y obtienes el resultado." data-en="Not at all. If you can copy and paste, you can use these prompts. Each one comes ready: just swap in your details, paste it into ChatGPT or your favorite AI, and get the result.">Para nada. Si sabes copiar y pegar, sabes usar estos prompts. Cada uno viene listo: solo reemplazas tus datos, lo pegas en ChatGPT o tu IA favorita, y obtienes el resultado.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span data-es="¿Funciona con la versión gratis de ChatGPT?" data-en="Does it work with the free version of ChatGPT?">¿Funciona con la versión gratis de ChatGPT?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner" data-es="Sí. Los prompts funcionan en las versiones gratuitas y de pago de ChatGPT, Claude, Gemini y otras. No necesitas pagar suscripciones de IA para usarlos." data-en="Yes. The prompts work in both free and paid versions of ChatGPT, Claude, Gemini and others. You don't need to pay for AI subscriptions to use them.">Sí. Los prompts funcionan en las versiones gratuitas y de pago de ChatGPT, Claude, Gemini y otras. No necesitas pagar suscripciones de IA para usarlos.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span data-es="¿El acceso es para siempre?" data-en="Is access forever?">¿El acceso es para siempre?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner" data-es="Sí. Pagas una sola vez y los 100 prompts son tuyos para usar siempre que quieras, desde cualquier dispositivo. Sin mensualidades ni renovaciones." data-en="Yes. You pay once and the 100 prompts are yours to use whenever you want, from any device. No subscriptions or renewals.">Sí. Pagas una sola vez y los 100 prompts son tuyos para usar siempre que quieras, desde cualquier dispositivo. Sin mensualidades ni renovaciones.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span data-es="¿Para qué tipo de negocio sirve?" data-en="What kind of business is it for?">¿Para qué tipo de negocio sirve?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner" data-es="Para cualquiera que venda algo o cree contenido: emprendedores, dueños de tiendas, freelancers, vendedores, creadores y agencias. Si quieres vender más en redes, te sirve." data-en="For anyone who sells something or creates content: entrepreneurs, store owners, freelancers, salespeople, creators and agencies. If you want to sell more on social media, it's for you.">Para cualquiera que venda algo o cree contenido: emprendedores, dueños de tiendas, freelancers, vendedores, creadores y agencias. Si quieres vender más en redes, te sirve.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span data-es="¿Y si tengo problemas para entrar?" data-en="What if I have trouble logging in?">¿Y si tengo problemas para entrar?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner" data-es="Nos escribes por WhatsApp y te ayudamos al instante. Estamos para que aproveches tus prompts sin complicaciones." data-en="Message us on WhatsApp and we'll help you instantly. We're here so you can make the most of your prompts without hassle.">Nos escribes por WhatsApp y te ayudamos al instante. Estamos para que aproveches tus prompts sin complicaciones.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section final-cta">
+    <div class="container container-narrow">
+      <h2 data-es="Deja de adivinar qué pedirle a la IA" data-en="Stop guessing what to ask the AI">Deja de adivinar qué pedirle a la IA</h2>
+      <p data-es="Accede a los 100 prompts y empieza a crear contenido que vende desde hoy mismo." data-en="Get the 100 prompts and start creating content that sells today.">Accede a los 100 prompts y empieza a crear contenido que vende desde hoy mismo.</p>
+      <a href="#" class="btn btn-primary btn-lg js-buy" data-es="Conseguir los 100 prompts" data-en="Get the 100 prompts">Conseguir los 100 prompts</a>
+      <p class="final-note" data-es="Pago único · Acceso inmediato · Oferta de lanzamiento" data-en="One-time payment · Instant access · Launch offer">Pago único · Acceso inmediato · Oferta de lanzamiento</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo"><span class="logo-bracket">[</span><span class="logo-text">ARSENAL</span><span class="logo-dot">.</span><span class="logo-ai">IA</span><span class="logo-bracket">]</span></span>
+        <p class="footer-legal" data-es="Este material es de uso personal. La reproducción, distribución o reventa no autorizada está prohibida y protegida por la ley de derechos de autor." data-en="This material is for personal use. Unauthorized reproduction, distribution or resale is prohibited and protected by copyright law.">Este material es de uso personal. La reproducción, distribución o reventa no autorizada está prohibida y protegida por la ley de derechos de autor.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4 data-es="Soporte" data-en="Support">Soporte</h4>
+          <a href="https://wa.me/573112541324" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="acceso.html" data-es="Ya compré · Entrar" data-en="Already bought · Log in">Ya compré · Entrar</a>
+        </div>
+        <div>
+          <h4 data-es="Pack" data-en="Pack">Pack</h4>
+          <a href="#contenido" data-es="Qué incluye" data-en="What's inside">Qué incluye</a>
+          <a href="#comprar" data-es="Precio" data-en="Price">Precio</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <span>© <span id="year"></span> Arsenal IA — <span data-es="Todos los derechos reservados." data-en="All rights reserved.">Todos los derechos reservados.</span></span>
+    </div>
+  </footer>
+
+  <!-- STICKY MOBILE CTA -->
+  <div class="sticky-cta">
+    <a href="#" class="btn btn-primary js-buy" data-es="Conseguir los 100 prompts · $21.900" data-en="Get the 100 prompts · $6 USD">Conseguir los 100 prompts · $21.900</a>
+  </div>
+
+  <!-- PAYMENT MODAL -->
+  <div class="modal-overlay" id="payModal">
+    <div class="modal">
+      <div class="modal-head">
+        <button class="modal-close" id="modalClose">✕</button>
+        <span class="modal-badge" data-es="⚡ Oferta de lanzamiento" data-en="⚡ Launch offer">⚡ Oferta de lanzamiento</span>
+        <div class="modal-title" data-es="100 Prompts para Vender en Redes" data-en="100 Prompts to Sell on Social Media">100 Prompts para Vender en Redes</div>
+        <div class="modal-price" id="modalPrice">$21.900 <small data-es="COP · pago único" data-en="≈ $6 USD · one-time">COP · pago único</small></div>
+      </div>
+      <div class="modal-body">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text" data-es="<b>Paga</b> a cualquiera de las cuentas de abajo (todas con el mismo número)." data-en="<b>Pay</b> to any of the accounts below (all with the same number)."><b>Paga</b> a cualquiera de las cuentas de abajo (todas con el mismo número).</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text" data-es="<b>Envía el comprobante</b> por WhatsApp con el botón verde." data-en="<b>Send the receipt</b> over WhatsApp with the green button."><b>Envía el comprobante</b> por WhatsApp con el botón verde.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text" data-es="<b>Recibe tu clave</b> y entra a ver los 100 prompts al instante." data-en="<b>Get your key</b> and access the 100 prompts instantly."><b>Recibe tu clave</b> y entra a ver los 100 prompts al instante.</div>
+        </div>
+
+        <div class="methods-title" data-es="💳 Métodos de pago" data-en="💳 Payment methods">💳 Métodos de pago</div>
+
+        <div class="method">
+          <div class="method-info">
+            <span style="font-size:1.4rem;">💜</span>
+            <div><div class="method-name">Nequi</div><div class="method-num">3212026859</div></div>
+          </div>
+          <button class="copy-btn" data-copy="3212026859" data-es="copiar" data-en="copy">copiar</button>
+        </div>
+        <div class="method">
+          <div class="method-info">
+            <span style="font-size:1.4rem;">❤️</span>
+            <div><div class="method-name">Daviplata</div><div class="method-num">3212026859</div></div>
+          </div>
+          <button class="copy-btn" data-copy="3212026859" data-es="copiar" data-en="copy">copiar</button>
+        </div>
+        <div class="method">
+          <div class="method-info">
+            <span style="font-size:1.4rem;">🔑</span>
+            <div><div class="method-name">Llave Bre-B</div><div class="method-num">3212026859</div></div>
+          </div>
+          <button class="copy-btn" data-copy="3212026859" data-es="copiar" data-en="copy">copiar</button>
+        </div>
+
+        <a href="https://wa.me/573112541324?text=Hola%2C%20acabo%20de%20pagar%20los%20100%20Prompts%20para%20Vender%20en%20Redes.%20Aqu%C3%AD%20est%C3%A1%20mi%20comprobante%3A" target="_blank" rel="noopener" class="wa-btn">
+          <span style="font-size:1.3rem;">📲</span> <span data-es="Enviar comprobante por WhatsApp" data-en="Send receipt via WhatsApp">Enviar comprobante por WhatsApp</span>
+        </a>
+        <p class="modal-foot" data-es="Te respondemos lo más rápido posible · Soporte 311 254 1324" data-en="We reply as fast as possible · Support 311 254 1324">Te respondemos lo más rápido posible · Soporte 311 254 1324</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function setLang(lang){
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-es]').forEach(el => {
+        const val = el.getAttribute('data-' + lang);
+        if(val !== null) el.innerHTML = val;
+      });
+      const old = document.getElementById('priceOld');
+      const now = document.getElementById('priceNow');
+      const heroP = document.getElementById('heroPrice');
+      const modalP = document.getElementById('modalPrice');
+      if(lang === 'en'){
+        old.textContent = '$12'; now.textContent = '$6'; heroP.textContent = '$6';
+        modalP.innerHTML = '$6 <small data-es="COP · pago único" data-en="≈ $6 USD · one-time">≈ $6 USD · one-time</small>';
+      } else {
+        old.textContent = '$43.000'; now.textContent = '$21.900'; heroP.textContent = '$21.900';
+        modalP.innerHTML = '$21.900 <small data-es="COP · pago único" data-en="≈ $6 USD · one-time">COP · pago único</small>';
+      }
+      document.querySelectorAll('.lang-opt').forEach(o => {
+        o.classList.toggle('active', o.getAttribute('data-lang') === lang);
+      });
+      try{ localStorage.setItem('pack_lang', lang); }catch(e){}
+    }
+    document.querySelectorAll('.lang-opt').forEach(opt => {
+      opt.addEventListener('click', () => setLang(opt.getAttribute('data-lang')));
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const modal = document.getElementById('payModal');
+    function openModal(e){ if(e) e.preventDefault(); modal.classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeModal(){ modal.classList.remove('open'); document.body.style.overflow=''; }
+    document.querySelectorAll('.js-buy').forEach(b => b.addEventListener('click', openModal));
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+    let toastTimer;
+    function showToast(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>t.classList.remove('show'), 1800);
+    }
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+          const lang = document.documentElement.lang;
+          btn.textContent = lang === 'en' ? '✓ copied' : '✓ copiado';
+          btn.classList.add('copied');
+          showToast(lang === 'en' ? 'Number copied' : 'Número copiado');
+          setTimeout(()=>{ btn.textContent = lang === 'en' ? 'copy' : 'copiar'; btn.classList.remove('copied'); }, 1800);
+        });
+      });
+    });
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const answer = item.querySelector('.faq-a');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(it => {
+          it.classList.remove('open');
+          it.querySelector('.faq-a').style.maxHeight = null;
+        });
+        if(!isOpen){ item.classList.add('open'); answer.style.maxHeight = answer.scrollHeight + 'px'; }
+      });
+    });
+
+    (function(){
+      let saved = 'es';
+      try{ saved = localStorage.getItem('pack_lang') || 'es'; }catch(e){}
+      setLang(saved);
+    })();
+  </script>
+</body>
+</html>

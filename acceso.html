@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsenal IA — 100 Prompts para Vender en Redes</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:        #0a0e1a;
+      --bg-2:      #111827;
+      --bg-card:   #141b2e;
+      --bg-card-2: #1a2238;
+      --border:    #233048;
+      --border-2:  #2e3d5c;
+      --text:      #e8edf7;
+      --text-dim:  #9aa7c2;
+      --text-mute: #64718f;
+      --cyan:      #2ee6d6;
+      --cyan-2:    #14c9bb;
+      --violet:    #8b6cff;
+      --gold:      #ffc24b;
+      --radius:    16px;
+      --radius-sm: 10px;
+      --maxw:      1180px;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    body{ font-family:var(--font-body); background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+    a{ color:inherit; text-decoration:none; }
+    .logo{ font-family:var(--font-mono); font-weight:700; font-size:1.05rem; }
+    .logo-bracket{ color:var(--cyan); } .logo-dot{ color:var(--violet); } .logo-ai{ color:var(--cyan); }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      font-family:var(--font-display); font-weight:600; font-size:.95rem;
+      padding:13px 24px; border-radius:var(--radius-sm); border:1px solid transparent; cursor:pointer;
+      transition:transform .15s, box-shadow .2s, background .2s, border-color .2s;
+    }
+    .btn-primary{ background:linear-gradient(135deg,var(--cyan),var(--cyan-2)); color:#04201d; box-shadow:0 8px 30px rgba(46,230,214,.28); }
+    .btn-primary:hover{ transform:translateY(-2px); }
+    .btn-block{ width:100%; }
+    .btn-lg{ padding:16px 30px; font-size:1.02rem; }
+
+    /* ===== GATE (pantalla de clave) ===== */
+    .gate{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; position:relative; overflow:hidden; }
+    .gate-bg{
+      position:absolute; inset:0; opacity:.5;
+      background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+      background-size:54px 54px;
+      mask-image:radial-gradient(ellipse 60% 50% at 50% 50%,#000 20%,transparent 70%);
+      -webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 50%,#000 20%,transparent 70%);
+    }
+    .gate-card{
+      position:relative; z-index:1; background:linear-gradient(180deg,var(--bg-card-2),var(--bg-card));
+      border:1px solid var(--border-2); border-radius:24px; padding:44px 38px; max-width:430px; width:100%; text-align:center;
+      box-shadow:0 30px 90px rgba(0,0,0,.5);
+    }
+    .gate-logo{ font-family:var(--font-mono); font-weight:700; font-size:1.3rem; margin-bottom:22px; }
+    .gate-icon{ font-size:2.4rem; margin-bottom:14px; }
+    .gate-title{ font-family:var(--font-display); font-size:1.4rem; font-weight:700; margin-bottom:8px; }
+    .gate-sub{ color:var(--text-dim); font-size:.96rem; margin-bottom:26px; }
+    .gate-input{
+      width:100%; background:var(--bg-2); border:1px solid var(--border-2); border-radius:var(--radius-sm);
+      padding:15px 18px; color:var(--text); font-family:var(--font-mono); font-size:1rem; text-align:center; letter-spacing:.05em;
+      margin-bottom:14px; transition:border-color .2s;
+    }
+    .gate-input:focus{ outline:none; border-color:var(--cyan); }
+    .gate-error{ color:#ff6b6b; font-size:.88rem; min-height:20px; margin-bottom:8px; opacity:0; transition:opacity .2s; }
+    .gate-error.show{ opacity:1; }
+    .gate-foot{ margin-top:24px; padding-top:22px; border-top:1px solid var(--border); }
+    .gate-foot p{ font-size:.88rem; color:var(--text-mute); margin-bottom:8px; }
+    .gate-foot a{ color:var(--cyan); }
+
+    /* ===== LIBRARY ===== */
+    .portal-header{
+      position:sticky; top:0; z-index:40; background:rgba(10,14,26,.85); backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--border);
+    }
+    .portal-header-inner{ max-width:var(--maxw); margin:0 auto; padding:0 24px; height:62px; display:flex; align-items:center; justify-content:space-between; }
+    .portal-actions{ display:flex; align-items:center; gap:14px; }
+    .portal-link{ font-size:.88rem; color:var(--text-dim); background:none; border:none; cursor:pointer; font-family:var(--font-body); transition:color .2s; }
+    .portal-link:hover{ color:var(--cyan); }
+    .portal-logout{ color:var(--text-mute); }
+
+    .portal-container{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+    .portal-welcome{ padding:40px 0 10px; }
+    .portal-welcome h2{ font-family:var(--font-display); font-size:1.7rem; font-weight:700; margin-bottom:8px; }
+    .portal-welcome p{ color:var(--text-dim); font-size:1rem; max-width:640px; }
+
+    .portal-controls{ padding:24px 0 10px; position:sticky; top:62px; z-index:30; background:var(--bg); }
+    .search-box{ position:relative; margin-bottom:18px; }
+    .search-icon{ position:absolute; left:18px; top:50%; transform:translateY(-50%); color:var(--text-mute); font-size:1.2rem; }
+    .search-input{
+      width:100%; background:var(--bg-card); border:1px solid var(--border-2); border-radius:var(--radius-sm);
+      padding:14px 18px 14px 48px; color:var(--text); font-family:var(--font-body); font-size:1rem; transition:border-color .2s;
+    }
+    .search-input:focus{ outline:none; border-color:var(--cyan); }
+    .cat-filters{ display:flex; gap:9px; flex-wrap:wrap; margin-bottom:14px; }
+    .cat-pill{
+      display:inline-flex; align-items:center; gap:7px; background:var(--bg-card); border:1px solid var(--border);
+      color:var(--text-dim); font-family:var(--font-body); font-size:.88rem; padding:8px 14px; border-radius:100px; cursor:pointer; transition:all .2s;
+    }
+    .cat-pill:hover{ border-color:var(--border-2); color:var(--text); }
+    .cat-pill.active{ background:rgba(46,230,214,.12); border-color:var(--cyan); color:var(--cyan); }
+    .cat-pill-count{ font-family:var(--font-mono); font-size:.76rem; opacity:.8; }
+    .results-count{ font-family:var(--font-mono); font-size:.84rem; color:var(--text-mute); }
+
+    .portal-prompts{ padding:18px 0 80px; }
+    .prompts-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:18px; }
+    .prompt-card{
+      background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+      padding:22px 20px; display:flex; flex-direction:column; transition:transform .18s, border-color .2s;
+    }
+    .prompt-card:hover{ transform:translateY(-3px); border-color:var(--border-2); }
+    .prompt-card-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px; }
+    .prompt-title{ font-family:var(--font-display); font-size:1.06rem; font-weight:600; line-height:1.3; }
+    .prompt-tag{ flex-shrink:0; font-family:var(--font-mono); font-size:.72rem; color:var(--violet); background:rgba(139,108,255,.1); border:1px solid rgba(139,108,255,.25); padding:4px 9px; border-radius:100px; white-space:nowrap; }
+    .prompt-desc{ color:var(--text-mute); font-size:.88rem; margin-bottom:14px; font-style:italic; }
+    .prompt-body{ flex:1; margin-bottom:16px; }
+    .prompt-text{
+      font-family:var(--font-mono); font-size:.85rem; color:var(--text-dim); line-height:1.65;
+      background:var(--bg-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 15px;
+      max-height:110px; overflow:hidden; position:relative; white-space:pre-wrap; transition:max-height .3s;
+    }
+    .prompt-card.expanded .prompt-text{ max-height:1200px; }
+    .prompt-text-fade{ position:absolute; bottom:0; left:0; right:0; height:46px; background:linear-gradient(transparent,var(--bg-2)); pointer-events:none; transition:opacity .3s; }
+    .prompt-card.expanded .prompt-text-fade{ opacity:0; }
+    .prompt-card-foot{ display:flex; gap:10px; }
+    .prompt-expand{
+      flex-shrink:0; width:42px; background:var(--bg-2); border:1px solid var(--border-2); color:var(--text-dim);
+      border-radius:var(--radius-sm); cursor:pointer; font-size:1.2rem; font-family:var(--font-mono); transition:all .2s;
+    }
+    .prompt-expand:hover{ color:var(--cyan); border-color:var(--cyan); }
+    .prompt-copy{
+      flex:1; background:rgba(46,230,214,.1); border:1px solid rgba(46,230,214,.25); color:var(--cyan);
+      font-family:var(--font-display); font-weight:600; font-size:.9rem; padding:11px; border-radius:var(--radius-sm); cursor:pointer; transition:all .2s;
+    }
+    .prompt-copy:hover{ background:rgba(46,230,214,.2); }
+    .prompt-copy.copied{ background:var(--cyan); color:#04201d; }
+
+    .no-results{ text-align:center; color:var(--text-mute); padding:60px 20px; font-size:1rem; }
+
+    .portal-footer{ border-top:1px solid var(--border); padding:28px 0; text-align:center; }
+    .portal-footer span{ color:var(--text-mute); font-size:.84rem; }
+
+    .toast{
+      position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(100px);
+      background:var(--cyan); color:#04201d; font-family:var(--font-display); font-weight:600;
+      padding:13px 26px; border-radius:100px; z-index:200; opacity:0; transition:transform .3s, opacity .3s;
+      box-shadow:0 10px 30px rgba(46,230,214,.4);
+    }
+    .toast.show{ transform:translateX(-50%) translateY(0); opacity:1; }
+
+    @media (max-width:600px){
+      .prompts-grid{ grid-template-columns:1fr; }
+      .gate-card{ padding:34px 24px; }
+      .portal-welcome{ padding:28px 0 6px; }
+      .portal-welcome h2{ font-size:1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== GATE ===== -->
+  <div class="gate" id="gate">
+    <div class="gate-bg"></div>
+    <div class="gate-card">
+      <div class="gate-logo">
+        <span class="logo-bracket">[</span>ARSENAL<span class="logo-dot">.</span><span class="logo-ai">IA</span><span class="logo-bracket">]</span>
+      </div>
+      <div class="gate-icon">🔒</div>
+      <h1 class="gate-title">Acceso a tus 100 prompts</h1>
+      <p class="gate-sub">Ingresa la clave que recibiste al comprar tu acceso.</p>
+      <input type="password" id="gateInput" class="gate-input" placeholder="Escribe tu clave de acceso" autocomplete="off" />
+      <p class="gate-error" id="gateError"></p>
+      <button id="gateButton" class="btn btn-primary btn-block btn-lg">Entrar</button>
+      <div class="gate-foot">
+        <p>¿Aún no tienes acceso? <a href="index.html#comprar">Conseguir mi acceso</a></p>
+        <p>¿Problemas para entrar? <a href="https://wa.me/573112541324" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LIBRARY ===== -->
+  <div class="library" id="library" hidden>
+    <header class="portal-header">
+      <div class="portal-header-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-bracket">[</span>ARSENAL<span class="logo-dot">.</span><span class="logo-ai">IA</span><span class="logo-bracket">]</span>
+        </a>
+        <div class="portal-actions">
+          <a href="index.html" class="portal-link">Ver el sitio</a>
+          <button class="portal-link portal-logout" id="logoutBtn">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="portal-welcome">
+      <div class="portal-container">
+        <h2>🚀 Tus 100 Prompts para Vender en Redes</h2>
+        <p>Tienes acceso a toda la colección. Usa el buscador o filtra por categoría. Toca "Copiar prompt", pégalo en tu IA, reemplaza lo que está [ENTRE CORCHETES] y listo.</p>
+      </div>
+    </section>
+
+    <section class="portal-controls">
+      <div class="portal-container">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar prompt por palabra clave..." />
+        </div>
+        <div class="cat-filters" id="catFilters"></div>
+        <p class="results-count" id="resultsCount"></p>
+      </div>
+    </section>
+
+    <section class="portal-prompts">
+      <div class="portal-container">
+        <div class="prompts-grid" id="promptsGrid"></div>
+        <p class="no-results" id="noResults" hidden>No se encontraron prompts con esa búsqueda. Prueba otra palabra.</p>
+      </div>
+    </section>
+
+    <footer class="portal-footer">
+      <div class="portal-container">
+        <span>© <span id="year"></span> Arsenal IA — 100 Prompts para Vender en Redes</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="prompts-data.js"></script>
+  <script>
+    // ====== CONFIG ======
+    // Claves de acceso. Cuando un cliente paga, le entregas una de estas.
+    // Para rotar cada mes: agrega o cambia las claves aquí.
+    const ACCESS_KEYS = ["VENDEREDES2026", "ARSENAL-VENTAS"];
+    // =====================
+
+    const $ = (id) => document.getElementById(id);
+    let activeCat = 'all';
+    let searchTerm = '';
+
+    // ====== GATE ======
+    function checkAccess(){
+      const val = $('gateInput').value.trim().toUpperCase();
+      const keys = ACCESS_KEYS.map(k => k.toUpperCase());
+      if(keys.includes(val)){
+        sessionStorage.setItem('pack_access', 'granted');
+        openLibrary();
+      } else {
+        const err = $('gateError');
+        err.textContent = 'Clave incorrecta. Revisa e intenta de nuevo.';
+        err.classList.add('show');
+        $('gateInput').value = '';
+        $('gateInput').focus();
+      }
+    }
+    function openLibrary(){
+      $('gate').style.display = 'none';
+      $('library').hidden = false;
+      initLibrary();
+    }
+    function logout(){
+      sessionStorage.removeItem('pack_access');
+      location.reload();
+    }
+
+    // ====== FILTERS ======
+    function renderFilters(){
+      const wrap = $('catFilters');
+      wrap.innerHTML = PACK_CATS.map(c => {
+        const count = c.id === 'all' ? PACK_PROMPTS.length : PACK_PROMPTS.filter(p => p.cat === c.id).length;
+        const active = c.id === activeCat ? ' active' : '';
+        return `<button class="cat-pill${active}" data-cat="${c.id}">
+          <span>${c.icon}</span> ${c.name}
+          <span class="cat-pill-count">${count}</span>
+        </button>`;
+      }).join('');
+      wrap.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          activeCat = pill.getAttribute('data-cat');
+          renderFilters();
+          renderPrompts();
+        });
+      });
+    }
+
+    // ====== PROMPTS ======
+    function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    function renderPrompts(){
+      const grid = $('promptsGrid');
+      const term = searchTerm.toLowerCase();
+      const list = PACK_PROMPTS.filter(p => {
+        const matchCat = activeCat === 'all' || p.cat === activeCat;
+        const matchSearch = !term || p.t.toLowerCase().includes(term) || p.p.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term);
+        return matchCat && matchSearch;
+      });
+
+      const n = list.length;
+      $('resultsCount').textContent = `${n} ${n === 1 ? 'prompt' : 'prompts'}`;
+      $('noResults').hidden = n !== 0;
+
+      grid.innerHTML = list.map((p, i) => {
+        const cat = PACK_CATS.find(c => c.id === p.cat);
+        const catName = cat ? cat.name : '';
+        const catIcon = cat ? cat.icon : '';
+        return `
+        <div class="prompt-card" data-i="${i}">
+          <div class="prompt-card-head">
+            <h3 class="prompt-title">${p.t}</h3>
+            <span class="prompt-tag">${catIcon} ${catName}</span>
+          </div>
+          <p class="prompt-desc">${p.desc}</p>
+          <div class="prompt-body">
+            <div class="prompt-text">${escapeHtml(p.p)}<div class="prompt-text-fade"></div></div>
+          </div>
+          <div class="prompt-card-foot">
+            <button class="prompt-expand" data-action="expand" title="Ver completo">+</button>
+            <button class="prompt-copy" data-action="copy">📋 Copiar prompt</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      grid.querySelectorAll('.prompt-card').forEach((card, i) => {
+        const p = list[i];
+        card.querySelector('[data-action="expand"]').addEventListener('click', () => {
+          const isExp = card.classList.toggle('expanded');
+          card.querySelector('[data-action="expand"]').textContent = isExp ? '−' : '+';
+        });
+        card.querySelector('[data-action="copy"]').addEventListener('click', (e) => {
+          const btn = e.currentTarget;
+          navigator.clipboard.writeText(p.p).then(() => {
+            btn.textContent = '✓ ¡Copiado!';
+            btn.classList.add('copied');
+            showToast('¡Prompt copiado! Pégalo en tu IA');
+            setTimeout(() => { btn.textContent = '📋 Copiar prompt'; btn.classList.remove('copied'); }, 1800);
+          });
+        });
+      });
+    }
+
+    // ====== TOAST ======
+    let toastTimer;
+    function showToast(msg){
+      const t = $('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    // ====== INIT ======
+    function initLibrary(){
+      $('year').textContent = new Date().getFullYear();
+      renderFilters();
+      renderPrompts();
+      $('searchInput').addEventListener('input', (e) => { searchTerm = e.target.value; renderPrompts(); });
+      $('logoutBtn').addEventListener('click', logout);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      $('gateButton').addEventListener('click', checkAccess);
+      $('gateInput').addEventListener('keydown', (e) => { if(e.key === 'Enter') checkAccess(); });
+      if(sessionStorage.getItem('pack_access') === 'granted'){ openLibrary(); }
+    });
+  </script>
+</body>
+</html>
